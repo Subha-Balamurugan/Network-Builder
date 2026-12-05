@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0459 – NETWORK BUILDER | Cybersecurity Puzzle Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Animated Menu Background Canvas -->
+    <canvas id="menu-bg-canvas" aria-hidden="true"></canvas>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- ==================== MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-panel glass-panel">
+        <div class="brand-header">
+          <div class="game-id-pill">
+            <span class="pulse-dot"></span>
+            <span>GAME ID: G0459</span>
+            <span class="pill-divider">|</span>
+            <span>CYBER OPS ENGINE</span>
+          </div>
+          <h1 class="game-title">NETWORK BUILDER</h1>
+          <p class="game-subtitle">BUILD SMART. CONNECT SECURE. DEFEND YOUR NETWORK.</p>
+        </div>
+
+        <div class="menu-stats-strip" id="menu-stats-strip">
+          <div class="stat-chip">
+            <span class="stat-label">GENRE</span>
+            <span class="stat-val">CYBER / TECH / PUZZLE</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">LEVELS CLEARED</span>
+            <span class="stat-val" id="menu-cleared-count">0 / 2</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">BEST TOTAL SCORE</span>
+            <span class="stat-val" id="menu-total-best">0</span>
+          </div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Main Navigation">
+          <button id="btn-play-game" class="cyber-btn primary large" type="button">
+            <span class="btn-icon">&#9654;</span>
+            <span class="btn-text">PLAY GAME</span>
+          </button>
+          <button id="btn-level-select" class="cyber-btn secondary" type="button">
+            <span class="btn-icon">&#9635;</span>
+            <span class="btn-text">LEVEL SELECT</span>
+          </button>
+          <button id="btn-how-to-play" class="cyber-btn secondary" type="button">
+            <span class="btn-icon">&#9432;</span>
+            <span class="btn-text">HOW TO PLAY</span>
+          </button>
+          <div class="menu-row-split">
+            <button id="btn-settings" class="cyber-btn secondary" type="button">
+              <span class="btn-icon">&#9881;</span>
+              <span class="btn-text">SETTINGS</span>
+            </button>
+            <button id="btn-menu-sound" class="cyber-btn secondary" type="button">
+              <span class="btn-icon" id="menu-sound-icon">&#128266;</span>
+              <span class="btn-text" id="menu-sound-label">SOUND: ON</span>
+            </button>
+          </div>
+        </nav>
+
+        <footer class="menu-footer">
+          <span>DIGITAL CONTROL CENTRE // SECURE TOPOLOGY PROTOCOL</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECT ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="subscreen-panel glass-panel">
+        <header class="subscreen-header">
+          <div>
+            <span class="eyebrow">MISSION BRIEFING // G0459</span>
+            <h2>SELECT OPERATION LEVEL</h2>
+          </div>
+          <button id="btn-levels-back" class="cyber-btn ghost" type="button">&#8592; BACK</button>
+        </header>
+
+        <div class="level-cards-grid">
+          <!-- Level 1 Card -->
+          <article class="level-card" data-level="1">
+            <div class="level-card-top">
+              <span class="level-badge">SECTOR 01</span>
+              <span class="difficulty-pill easy">DIFFICULTY: EASY</span>
+            </div>
+            <h3>LEVEL 01 – NETWORK INITIATION</h3>
+            <p class="level-desc">
+              Learn the basics of secure network connections inside a clean futuristic server room.
+              Route 5 required devices to the central server while avoiding shielded racks and malware threats.
+            </p>
+            <div class="level-meta-grid">
+              <div class="meta-box">
+                <span class="meta-k">DEVICES</span>
+                <span class="meta-v">5 NODES</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">TIME LIMIT</span>
+                <span class="meta-v">120 SEC</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">STATUS</span>
+                <span class="meta-v" id="l1-status">NOT COMPLETED</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">BEST SCORE</span>
+                <span class="meta-v highlight-cyan" id="l1-best-score">0</span>
+              </div>
+            </div>
+            <div class="level-card-footer">
+              <span class="progression-tag unlocked" id="l1-unlock-tag">AVAILABLE</span>
+              <button id="btn-start-level-1" class="cyber-btn primary" type="button">DEPLOY LEVEL 01</button>
+            </div>
+          </article>
+
+          <!-- Level 2 Card -->
+          <article class="level-card" data-level="2">
+            <div class="level-card-top">
+              <span class="level-badge purple">SECTOR 02</span>
+              <span class="difficulty-pill medium">DIFFICULTY: MEDIUM</span>
+            </div>
+            <h3>LEVEL 02 – SECURITY BREACH</h3>
+            <p class="level-desc">
+              Connect 7 critical devices inside an active cybersecurity chamber while navigating moving firewall
+              sweepers, shifting stage gates, quarantined ports, and infected nodes before time runs out.
+            </p>
+            <div class="level-meta-grid">
+              <div class="meta-box">
+                <span class="meta-k">DEVICES</span>
+                <span class="meta-v">7 NODES</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">TIME LIMIT</span>
+                <span class="meta-v">90 SEC</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">STATUS</span>
+                <span class="meta-v" id="l2-status">NOT COMPLETED</span>
+              </div>
+              <div class="meta-box">
+                <span class="meta-k">BEST SCORE</span>
+                <span class="meta-v highlight-cyan" id="l2-best-score">0</span>
+              </div>
+            </div>
+            <div class="level-card-footer">
+              <span class="progression-tag" id="l2-unlock-tag">DIRECT ACCESS</span>
+              <button id="btn-start-level-2" class="cyber-btn primary" type="button">DEPLOY LEVEL 02</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <section id="screen-howto" class="screen" aria-label="How To Play">
+      <div class="subscreen-panel glass-panel wide">
+        <header class="subscreen-header">
+          <div>
+            <span class="eyebrow">ENGINEER FIELD MANUAL // G0459</span>
+            <h2>HOW TO PLAY</h2>
+          </div>
+          <button id="btn-howto-back" class="cyber-btn ghost" type="button">&#8592; BACK</button>
+        </header>
+
+        <div class="howto-grid">
+          <div class="info-card">
+            <h4>MISSION OBJECTIVE</h4>
+            <p>
+              Connect every required network device to the <strong>Central Server</strong> using valid, safe network cables
+              before the countdown timer hits zero. Devices can connect directly or chain through other safe connected devices.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>TOOLBAR OPERATIONS</h4>
+            <ul>
+              <li><strong>SELECT [1]:</strong> Click a device to highlight it and check its link state.</li>
+              <li><strong>CONNECT [2]:</strong> Click a starting device and drag (or click) to a target device to lay a cable.</li>
+              <li><strong>INSPECT [3]:</strong> Click any node to read security diagnostics and status details.</li>
+              <li><strong>ERASE [4]:</strong> Click any existing cable to remove it and reroute your network.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>SECURITY THREATS</h4>
+            <ul>
+              <li><span class="txt-red">Infected Nodes:</span> Compromised hosts. Linking to them deducts <strong>25 pts</strong>.</li>
+              <li><span class="txt-red">Blocked Ports:</span> Quarantined endpoints that reject connections (<strong>-25 pts</strong>).</li>
+              <li><span class="txt-red">Vulnerable Zones &amp; Shifting Barriers:</span> Red interference fields and moving firewalls sever or block unsafe routes.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>SCORING &amp; CONTROLS</h4>
+            <ul>
+              <li><strong>+100 pts</strong> per required device securely linked to the Central Server.</li>
+              <li><strong>-25 pts</strong> penalty for attempting an unsafe or vulnerable connection.</li>
+              <li><strong>+50 pts</strong> bonus for finishing a level with zero security penalties.</li>
+              <li><strong>Time Bonus:</strong> +5 pts for every second remaining upon completion.</li>
+              <li><strong>Keys:</strong> <code>1-4</code> switch tools, <code>ESC</code> pauses, <code>R</code> restarts, <code>H</code> opens help.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="subscreen-panel glass-panel narrow">
+        <header class="subscreen-header">
+          <div>
+            <span class="eyebrow">SYSTEM CONFIGURATION // G0459</span>
+            <h2>SETTINGS</h2>
+          </div>
+          <button id="btn-settings-back" class="cyber-btn ghost" type="button">&#8592; BACK</button>
+        </header>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>SOUND EFFECTS</h4>
+              <p>Toggle synthesized UI clicks, connection chimes, and security warning alerts.</p>
+            </div>
+            <button id="toggle-sound" class="toggle-btn active" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>AMBIENT MUSIC</h4>
+              <p>Toggle procedural futuristic control-centre synth ambience.</p>
+            </div>
+            <button id="toggle-music" class="toggle-btn active" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <h4>VISUAL ANIMATIONS</h4>
+              <p>Toggle grid motion, pulsing node rings, data packets, and menu background effects.</p>
+            </div>
+            <button id="toggle-anim" class="toggle-btn active" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row instructions-row">
+            <div class="setting-info">
+              <h4>GAMEPLAY INSTRUCTIONS</h4>
+              <p>Review device connection rules, security threat indicators, and keyboard shortcuts.</p>
+            </div>
+            <button id="btn-settings-howto" class="cyber-btn secondary small" type="button">VIEW GUIDE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen gameplay-screen" aria-label="Gameplay Workspace">
+      <!-- TOP HUD -->
+      <header class="top-hud">
+        <div class="hud-left">
+          <div class="hud-brand-tag">G0459</div>
+          <div class="hud-level-block">
+            <span class="hud-micro-label">ACTIVE OPERATION</span>
+            <span id="hud-level-name" class="hud-level-title">LEVEL 01 – NETWORK INITIATION</span>
+          </div>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-metric">
+            <span class="hud-micro-label">SCORE</span>
+            <span id="hud-score" class="hud-val cyan">0</span>
+          </div>
+
+          <div class="hud-metric timer-box" id="hud-timer-box">
+            <span class="hud-micro-label">TIME REMAINING</span>
+            <span id="hud-timer" class="hud-timer-val">02:00</span>
+          </div>
+
+          <div class="hud-metric">
+            <span class="hud-micro-label">CONNECTED</span>
+            <span id="hud-connected" class="hud-val green">0</span>
+          </div>
+
+          <div class="hud-metric">
+            <span class="hud-micro-label">TOTAL DEVICES</span>
+            <span id="hud-total" class="hud-val">5</span>
+          </div>
+
+          <div class="hud-metric security-box">
+            <span class="hud-micro-label">SECURITY STATUS</span>
+            <span id="hud-security-status" class="security-pill secure">SECURE</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-hud-sound" class="hud-icon-btn" type="button" title="Toggle Sound (M)">
+            <span id="hud-sound-icon">&#128266;</span>
+            <span class="hud-btn-label" id="hud-sound-text">SOUND</span>
+          </button>
+          <button id="btn-hud-help" class="hud-icon-btn" type="button" title="Gameplay Help (H)">
+            <span>?</span>
+            <span class="hud-btn-label">HELP</span>
+          </button>
+          <button id="btn-hud-restart" class="hud-icon-btn" type="button" title="Restart Level (R)">
+            <span>&#8635;</span>
+            <span class="hud-btn-label">RESTART</span>
+          </button>
+          <button id="btn-hud-pause" class="hud-icon-btn accent" type="button" title="Pause Game (ESC)">
+            <span>&#10074;&#10074;</span>
+            <span class="hud-btn-label">PAUSE</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MIDDLE WORKSPACE: LEFT TOOLBAR + CANVAS -->
+      <div class="workspace-main">
+        <aside class="left-toolbar" aria-label="Network Tools">
+          <div class="toolbar-title">TOOLS</div>
+
+          <button
+            class="tool-btn"
+            id="tool-select"
+            data-tool="select"
+            data-tooltip="SELECT TOOL [1]: Click any device to select and view its connection status."
+            type="button"
+          >
+            <span class="tool-key">1</span>
+            <span class="tool-glyph">&#10148;</span>
+            <span class="tool-name">SELECT</span>
+          </button>
+
+          <button
+            class="tool-btn active"
+            id="tool-connect"
+            data-tool="connect"
+            data-tooltip="CONNECT TOOL [2]: Drag or click between two safe nodes to create a network cable."
+            type="button"
+          >
+            <span class="tool-key">2</span>
+            <span class="tool-glyph">&#9903;</span>
+            <span class="tool-name">CONNECT</span>
+          </button>
+
+          <button
+            class="tool-btn"
+            id="tool-inspect"
+            data-tool="inspect"
+            data-tooltip="INSPECT TOOL [3]: Click any node or obstacle to inspect security status and vulnerabilities."
+            type="button"
+          >
+            <span class="tool-key">3</span>
+            <span class="tool-glyph">&#128269;</span>
+            <span class="tool-name">INSPECT</span>
+          </button>
+
+          <button
+            class="tool-btn"
+            id="tool-erase"
+            data-tool="erase"
+            data-tooltip="ERASE TOOL [4]: Click any existing cable to disconnect and remove it."
+            type="button"
+          >
+            <span class="tool-key">4</span>
+            <span class="tool-glyph">&#10006;</span>
+            <span class="tool-name">ERASE</span>
+          </button>
+
+          <div class="toolbar-legend">
+            <div class="legend-item"><span class="dot cyan"></span>Server / Cable</div>
+            <div class="legend-item"><span class="dot green"></span>Secure Node</div>
+            <div class="legend-item"><span class="dot amber"></span>Unlinked</div>
+            <div class="legend-item"><span class="dot red"></span>Threat / Hazard</div>
+          </div>
+        </aside>
+
+        <main class="canvas-stage" id="canvas-stage">
+          <canvas id="game-canvas"></canvas>
+
+          <!-- Floating Contextual Tip Banner -->
+          <div id="context-tip-banner" class="context-tip hidden" role="status">
+            <span class="tip-badge">TIP</span>
+            <span id="context-tip-text"></span>
+            <button id="btn-close-tip" class="tip-close" type="button" aria-label="Dismiss tip">&times;</button>
+          </div>
+
+          <!-- Floating Inspect Card -->
+          <div id="inspect-card" class="inspect-card hidden" role="region" aria-label="Node Inspector">
+            <div class="inspect-header">
+              <span id="inspect-title">NODE DIAGNOSTICS</span>
+              <button id="btn-close-inspect" type="button" aria-label="Close Inspector">&times;</button>
+            </div>
+            <div class="inspect-body" id="inspect-body"></div>
+          </div>
+
+          <!-- Custom Toolbar Tooltip -->
+          <div id="ui-tooltip" class="ui-tooltip hidden" role="tooltip"></div>
+        </main>
+      </div>
+
+      <!-- BOTTOM INFORMATION BAR -->
+      <footer class="bottom-info-bar">
+        <div class="info-segment objective-seg">
+          <span class="seg-label">OBJECTIVE</span>
+          <span id="bottom-objective" class="seg-text">Connect all 5 required devices securely to the Central Server.</span>
+        </div>
+        <div class="info-segment guide-seg">
+          <span class="seg-label">INSTRUCTIONS</span>
+          <span id="bottom-instructions" class="seg-text">Use CONNECT [2] to drag from a device to the server or another safe node.</span>
+        </div>
+        <div class="info-segment alert-seg" id="bottom-status-box">
+          <span class="seg-label" id="bottom-status-tag">STATUS</span>
+          <span id="bottom-message" class="seg-text">System ready. Awaiting topology links.</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODAL: PAUSE MENU ==================== -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
+      <div class="modal-card glass-panel">
+        <span class="eyebrow">SIMULATION HALTED</span>
+        <h2 id="pause-heading">GAME PAUSED</h2>
+        <p class="modal-sub">Timer and network traffic are suspended.</p>
+        <div class="modal-actions vertical">
+          <button id="btn-pause-resume" class="cyber-btn primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="cyber-btn secondary" type="button">RESTART LEVEL</button>
+          <button id="btn-pause-settings" class="cyber-btn secondary" type="button">SETTINGS</button>
+          <button id="btn-pause-menu" class="cyber-btn danger-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: IN-GAME HELP ==================== -->
+    <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+      <div class="modal-card glass-panel wide-modal">
+        <div class="modal-header-row">
+          <div>
+            <span class="eyebrow">TACTICAL REFERENCE</span>
+            <h2 id="help-heading">NETWORK ENGINEER HELP</h2>
+          </div>
+          <button id="btn-help-close" class="cyber-btn primary small" type="button">CLOSE [ESC]</button>
+        </div>
+        <div class="help-columns">
+          <div class="help-block">
+            <h4>TOOLS &amp; MOUSE CONTROLS</h4>
+            <ul>
+              <li><strong>SELECT [1]:</strong> Click a node to highlight it and view its connection state.</li>
+              <li><strong>CONNECT [2]:</strong> Click and drag from a safe node to another safe node (or click source then click destination). Right-click or click empty space cancels.</li>
+              <li><strong>INSPECT [3]:</strong> Click any node, infected host, or barrier to inspect security details.</li>
+              <li><strong>ERASE [4]:</strong> Click directly on a cable to remove it and recover your path.</li>
+            </ul>
+          </div>
+          <div class="help-block">
+            <h4>SECURITY &amp; NETWORK RULES</h4>
+            <ul>
+              <li>Every required device must have an unbroken safe path to the <strong>Central Server</strong> (indicated by a glowing <span class="txt-green">GREEN</span> status ring).</li>
+              <li><span class="txt-red">Infected Nodes</span>, <span class="txt-red">Blocked Ports</span>, and <span class="txt-red">Vulnerable Zones</span> cannot carry traffic. Attempting to link to them triggers an alert and deducts <strong>25 points</strong>.</li>
+              <li>In Level 2, watch out for moving firewall sweepers and shifting gates—cables caught in shifting barriers are disrupted!</li>
+            </ul>
+          </div>
+          <div class="help-block full-span">
+            <h4>SCORING &amp; KEYBOARD SHORTCUTS</h4>
+            <p>
+              <strong>+100 pts</strong> per uniquely connected required device &bull;
+              <strong>-25 pts</strong> per unsafe connection attempt &bull;
+              <strong>+50 pts</strong> zero-penalty bonus &bull;
+              <strong>+5 pts/sec</strong> remaining time bonus.<br />
+              Keys: <code>1</code> Select &bull; <code>2</code> Connect &bull; <code>3</code> Inspect &bull; <code>4</code> Erase &bull; <code>ESC</code> Pause/Close &bull; <code>R</code> Restart &bull; <code>H</code> Help &bull; <code>M</code> Mute.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: LEVEL COMPLETE ==================== -->
+    <div id="modal-complete" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complete-heading">
+      <div class="modal-card glass-panel result-modal">
+        <span class="eyebrow txt-green">TOPOLOGY VALIDATED</span>
+        <h2 id="complete-heading" class="txt-green">LEVEL COMPLETED</h2>
+        <p id="complete-subtitle" class="modal-sub">All required devices securely connected to Central Server.</p>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span class="res-label">CONNECTED DEVICES</span>
+            <span id="res-connected" class="res-val">5 / 5</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">TIME REMAINING</span>
+            <span id="res-time" class="res-val">01:24</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">SECURITY PERFORMANCE</span>
+            <span id="res-security" class="res-val txt-green">ZERO BREACHES (+50)</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">TIME BONUS</span>
+            <span id="res-time-bonus" class="res-val">+420</span>
+          </div>
+        </div>
+
+        <div class="final-score-banner">
+          <span>FINAL LEVEL SCORE</span>
+          <strong id="res-final-score">970</strong>
+        </div>
+
+        <div class="modal-actions horizontal">
+          <button id="btn-complete-next" class="cyber-btn primary" type="button">NEXT LEVEL</button>
+          <button id="btn-complete-replay" class="cyber-btn secondary" type="button">REPLAY LEVEL</button>
+          <button id="btn-complete-menu" class="cyber-btn ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: GAME OVER ==================== -->
+    <div id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-heading">
+      <div class="modal-card glass-panel result-modal danger">
+        <span class="eyebrow txt-red">CONNECTION WINDOW CLOSED</span>
+        <h2 id="gameover-heading" class="txt-red">TIME EXPIRED</h2>
+        <p id="gameover-reason" class="modal-sub">
+          The countdown timer reached zero before all devices were securely connected.
+        </p>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span class="res-label">CONNECTED DEVICES</span>
+            <span id="go-connected" class="res-val">2 / 5</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">SECURITY PENALTIES</span>
+            <span id="go-penalties" class="res-val txt-red">0</span>
+          </div>
+        </div>
+
+        <div class="final-score-banner danger">
+          <span>FINAL SCORE</span>
+          <strong id="go-final-score">200</strong>
+        </div>
+
+        <div class="modal-actions horizontal">
+          <button id="btn-gameover-retry" class="cyber-btn primary" type="button">RETRY</button>
+          <button id="btn-gameover-menu" class="cyber-btn secondary" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: FINAL VICTORY ==================== -->
+    <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-heading">
+      <div class="modal-card glass-panel result-modal victory">
+        <canvas id="victory-fx-canvas" aria-hidden="true"></canvas>
+        <div class="victory-content">
+          <span class="eyebrow txt-green">ALL SECTORS DEFENDED // G0459 COMPLETE</span>
+          <h2 id="victory-heading" class="victory-title">NETWORK SECURED</h2>
+          <p class="modal-sub">
+            Outstanding work, Engineer! Both network sectors are hardened and operating with zero active vulnerabilities.
+          </p>
+
+          <div class="result-stats-grid three-col">
+            <div class="res-stat">
+              <span class="res-label">LEVEL 01 SCORE</span>
+              <span id="vic-l1-score" class="res-val">0</span>
+            </div>
+            <div class="res-stat">
+              <span class="res-label">LEVEL 02 SCORE</span>
+              <span id="vic-l2-score" class="res-val">0</span>
+            </div>
+            <div class="res-stat">
+              <span class="res-label">COMPLETION STATUS</span>
+              <span id="vic-status" class="res-val txt-green">2 / 2 SECURED</span>
+            </div>
+          </div>
+
+          <div class="final-score-banner victory-banner">
+            <span>COMBINED CAMPAIGN SCORE</span>
+            <strong id="vic-total-score">0</strong>
+          </div>
+
+          <div class="modal-actions horizontal">
+            <button id="btn-victory-again" class="cyber-btn primary" type="button">PLAY AGAIN</button>
+            <button id="btn-victory-menu" class="cyber-btn secondary" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
